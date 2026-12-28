@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-video-plugin-browser"
+version = "0.1.0"
+description = "OpenVoiceOS video player: shows videos on the screen in a browser, and stations' own players that are web pages, for ovos-media. Made for Emkay, works on any OpenVoiceOS"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "video", "ocp", "media", "ovos-media", "television", "browser", "pyodide", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Environment :: WebAssembly :: Emscripten",
+    "Topic :: Multimedia :: Video :: Display",
+]
+dependencies = [
+    "ovos-plugin-manager>=3.0.0a1",
+    "ovos-bus-client>=0.0.8",
+    "ovos-utils>=0.0.38",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-video-plugin-browser"
+Issues = "https://github.com/emkay-voice/ovos-video-plugin-browser/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-video-plugin-browser/main/icon.png"
+
+# ovos-media's video player: the screen (mycroft-gui's media service, or ovos-gui-web)
+[project.entry-points."opm.media.video"]
+ovos-media-video-plugin-screen = "ovos_video_plugin_browser.video:ScreenVideoBackend"
+
+# lets a station's own player (a web page) through OCP, to that screen
+[project.entry-points."opm.ocp.extractor"]
+ovos-ocp-webplayer-plugin = "ovos_video_plugin_browser.webplayer:WebPlayerExtractor"
+
+[tool.setuptools]
+packages = ["ovos_video_plugin_browser"]
